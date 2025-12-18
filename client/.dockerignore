@@ -1,0 +1,13 @@
+# Игнорируем для client Docker build
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.expo
+.git
+.gitignore
+README.md
+.vscode
+*.log
+dist
+build

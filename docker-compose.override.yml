@@ -1,0 +1,47 @@
+# Docker Compose override for development with enhanced logging
+# This file extends docker-compose.yml with additional logging configuration
+
+services:
+  postgres:
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+        labels: "maria.service=postgres"
+    environment:
+      - POSTGRES_LOG_STATEMENT=all
+      - POSTGRES_LOG_MIN_DURATION_STATEMENT=0
+
+  qwen-model:
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "3"
+        labels: "maria.service=qwen-model"
+    environment:
+      - OLLAMA_DEBUG=1
+      - OLLAMA_VERBOSE=1
+
+  api-server:
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "3"
+        labels: "maria.service=api-server"
+    environment:
+      - LOG_LEVEL=debug
+      - NODE_ENV=development
+
+  client:
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "3"
+        labels: "maria.service=client"
+    environment:
+      - EXPO_DEBUG=1
+      - DEBUG=expo:*
